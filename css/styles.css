@@ -515,3 +515,6 @@ body:has(.audio-dock:not([hidden])){padding-bottom:110px}
 :root[data-theme=dark] .meal-layout .meal-service[aria-pressed=false]{background:#494946;border-color:#70706a;color:#f4f3ed;box-shadow:0 4px 0 #292925,0 6px 10px #0004}
 :root[data-theme=dark] .meal-layout .meal-service[aria-pressed=false]:hover{background:#565650}
 @media(prefers-reduced-motion:reduce){.meal-layout .meal-service{transition:none}}
+
+/* Conserva el marco sin mostrar el texto alternativo como una foto rota. */
+.dish-media img[data-src]:not([src]){visibility:hidden}
