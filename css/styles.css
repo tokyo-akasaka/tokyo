@@ -35,21 +35,11 @@ html{scroll-padding-top:calc(var(--header-height) + 76px)}
 @media(max-width:599px){.intro{padding-top:30px}}
 @media(max-width:359px){.brand img{width:108px}.header-right{gap:5px}.theme-toggle{padding:8px}.languages button{padding:6px;min-width:31px}}
 
-/* Vetas de mármol vectoriales: fondo transparente sobre ambos temas. */
-body{position:relative;isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('../assets/brand/marble.svg') center top / 1200px 1400px repeat;opacity:.55}
-:root[data-theme="dark"] body::before{filter:brightness(1.7);opacity:.48}
-@media(max-width:599px){body::before{background-size:720px 840px}}
-
-/* Mármol más fino y difuminado, con menos contraste. */
-body::before{background-size:540px 630px;filter:blur(2px);opacity:.28}
-:root[data-theme="dark"] body::before{filter:blur(2.5px) brightness(1.35);opacity:.23}
-/* Evita una superficie fija con desenfoque al ampliar en pantallas táctiles. */
-@media(max-width:759px),(pointer:coarse){
- body::before{background-size:390px 455px;filter:none}
- :root[data-theme="dark"] body::before{filter:none}
- body dialog::backdrop,body .nye-promo::backdrop{backdrop-filter:none}
-}
+/* Mármol rasterizado: los efectos están calculados en el archivo, no al hacer zoom.
+   Fondo normal de la página, sin una capa fija ni filtros SVG/CSS. */
+body{background-image:url('../assets/brand/marble-light.webp');background-position:center top;background-size:540px 630px;background-repeat:repeat}
+:root[data-theme="dark"] body{background-image:url('../assets/brand/marble-dark.webp')}
+@media(max-width:599px){body{background-size:390px 455px}}
 
 .category-rail{display:none}
 .category-link{border-bottom-color:transparent;color:var(--muted)}
@@ -114,7 +104,7 @@ html{scrollbar-gutter:stable}
 .rail-label{overflow-wrap:anywhere}
 .modal-open{overflow:hidden}
 dialog{width:min(620px,calc(100% - 28px));max-height:calc(100dvh - 40px);border:1px solid var(--line);border-radius:12px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 24px 90px #0007;overscroll-behavior:contain}
-dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
+dialog::backdrop{background:#0009;backdrop-filter:none}
 .dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:22px;z-index:1}
 .dialog-header h2{font-size:25px;line-height:1.2;margin:0}.dialog-header button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;min-height:40px;padding:8px 12px;white-space:nowrap;cursor:pointer;font-size:12px}
 #conditions-content{padding:24px}.condition-rules{font-size:13px;line-height:1.8;padding-left:19px;margin:24px 0}.condition-rules li{padding-left:4px;margin-bottom:13px}
@@ -146,7 +136,7 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 /* Compartir sobre la foto; tarjetas móviles más compactas. */
 .dish-media{position:relative}
 .dish-media .dish-actions{position:absolute;right:10px;bottom:10px;z-index:1;margin:0;gap:8px}
-.dish-media .share-button{width:44px;height:44px;min-width:44px;padding:12px;border-radius:50%;background:rgb(255 255 255 / .92);color:#33382f;box-shadow:0 2px 12px #0002;backdrop-filter:blur(6px)}
+.dish-media .share-button{width:44px;height:44px;min-width:44px;padding:12px;border-radius:50%;background:rgb(255 255 255 / .92);color:#33382f;box-shadow:0 2px 12px #0002;backdrop-filter:none}
 .dish-media .share-button:hover,.dish-media .share-button:focus-visible{background:#fff;color:#aa342d}
 .dish-media .share-status:not(:empty){padding:7px 10px;border-radius:5px;background:rgb(255 255 255 / .95);color:#33382f;max-width:150px;text-align:right}
 @media(max-width:599px){
@@ -468,7 +458,7 @@ body:has(.audio-dock:not([hidden])){padding-bottom:110px}
 .home-page .nye-entry-icon{width:30px;flex-shrink:0;text-align:center;color:#ffd478;font-size:30px}
 .home-page .nye-entry>span:last-child{color:#ffd478}
 .nye-promo{margin:12px auto auto;top:0;bottom:auto;color-scheme:dark;width:min(550px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid #bc8f43;border-radius:14px;padding:0;background:#160d07 url('../assets/nochevieja/fondo-fiesta.webp') center/100% 100%;color:#fff8e8;box-shadow:0 16px 80px #000a;overflow:auto}
-.nye-promo::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.nye-promo::backdrop{background:#000b;backdrop-filter:none}
 .nye-close{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:40px;height:40px;border:1px solid #e5bc7099;border-radius:50%;background:#180e08e6;color:#fff4dd;font-size:28px;line-height:1;cursor:pointer;z-index:2}
 .nye-close:hover{background:#5d4018}
 .nye-close:focus-visible{outline:2px solid #ffe09a;outline-offset:2px}

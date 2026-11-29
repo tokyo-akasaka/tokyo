@@ -172,9 +172,10 @@ function updateActive(){
  const groups=[...document.querySelectorAll('.food-group')];if(!groups.length)return;
  const offset=document.querySelector('.masthead').getBoundingClientRect().height+(innerWidth<600?30:90);
  let active=groups[0].dataset.group;for(const group of groups)if(group.getBoundingClientRect().top<=offset)active=group.dataset.group;
- const changed=activeCategory!==active;activeCategory=active;
+ if(activeCategory===active)return;
+ activeCategory=active;
  document.querySelectorAll('.rail-tab,.category-link').forEach(link=>{if(link.dataset.group===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
- if(changed){const tab=rail.querySelector('[aria-current]');if(tab&&(tab.offsetTop<rail.scrollTop||tab.offsetTop+tab.offsetHeight>rail.scrollTop+rail.clientHeight))rail.scrollTo({top:Math.max(0,tab.offsetTop-rail.clientHeight/2),behavior:'smooth'});}
+ // La barra lateral solo se desplaza por acción del usuario, también dentro de iframes.
 }
 let queued=false;window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{updateActive();queued=false;});}},{passive:true});window.addEventListener('resize',updateActive);
 applyLanguage(language);trackHeader();
