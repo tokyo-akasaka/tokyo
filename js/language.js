@@ -195,10 +195,11 @@ export function applyLanguage(language) {
 }
 export function trackHeader() {
   const header = document.querySelector(".masthead");
-  new ResizeObserver(() =>
-    document.documentElement.style.setProperty(
-      "--header-height",
-      `${header.getBoundingClientRect().height}px`,
-    ),
-  ).observe(header);
+  let previousHeight;
+  new ResizeObserver(() => {
+    const height = header.offsetHeight;
+    if (height === previousHeight) return;
+    previousHeight = height;
+    document.documentElement.style.setProperty("--header-height", `${height}px`);
+  }).observe(header);
 }

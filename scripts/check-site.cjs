@@ -23,6 +23,8 @@ const base=process.env.TOKYO_PREVIEW_URL||'http://127.0.0.1:8021';
   const expected=mode==='carta'?menu.length:mode==='buffet'?menu.filter(d=>d.category!=='postres').length:mode==='drinks'?drinks.dishes.length:lunch.dishes.length;
   assert.equal(await page.locator('.dish-card').count(),expected,mode);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${mode} overflow`);
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').filter),'none',`${mode} mobile background`);
+  if(mode==='carta'||mode==='buffet')assert.equal(await page.locator('#dish-title-SH58').textContent(),'Vieira');
   if(mode==='buffet'){await page.locator('#conditions-open').click();assert.ok(await page.locator('#conditions-dialog').evaluate(e=>e.open));await page.locator('#conditions-close').click();}
   if(mode==='lunch'){
    await page.getByRole('button',{name:'MENÚ COMIDA',exact:true}).click();

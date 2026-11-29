@@ -167,6 +167,8 @@ function render(){
  window.scrollTo({top:savedScroll,behavior:'instant'});updateActive();
 }
 function updateActive(){
+ // No mover automáticamente la barra de categorías mientras se amplía la página.
+ if(window.visualViewport&&window.visualViewport.scale>1.01)return;
  const groups=[...document.querySelectorAll('.food-group')];if(!groups.length)return;
  const offset=document.querySelector('.masthead').getBoundingClientRect().height+(innerWidth<600?30:90);
  let active=groups[0].dataset.group;for(const group of groups)if(group.getBoundingClientRect().top<=offset)active=group.dataset.group;

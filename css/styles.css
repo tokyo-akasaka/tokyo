@@ -44,7 +44,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* Mármol más fino y difuminado, con menos contraste. */
 body::before{background-size:540px 630px;filter:blur(2px);opacity:.28}
 :root[data-theme="dark"] body::before{filter:blur(2.5px) brightness(1.35);opacity:.23}
-@media(max-width:599px){body::before{background-size:390px 455px}}
+/* Evita una superficie fija con desenfoque al ampliar en pantallas táctiles. */
+@media(max-width:759px),(pointer:coarse){
+ body::before{background-size:390px 455px;filter:none}
+ :root[data-theme="dark"] body::before{filter:none}
+ body dialog::backdrop,body .nye-promo::backdrop{backdrop-filter:none}
+}
 
 .category-rail{display:none}
 .category-link{border-bottom-color:transparent;color:var(--muted)}
