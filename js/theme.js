@@ -1,6 +1,8 @@
 // Se ejecuta antes de pintar la página para evitar destellos del tema contrario.
 (() => {
  const root = document.documentElement;
+ // Comparar las ventanas funciona también con marcos de otro origen.
+ root.dataset.embedded = String(window.self !== window.top);
  const preference = matchMedia('(prefers-color-scheme: dark)');
  let saved;
  try { saved = localStorage.getItem('tokyo-theme'); } catch {}
