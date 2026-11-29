@@ -73,7 +73,7 @@ function renderSummary(){
 }
 function cardFor(dish,index){
  const card=node('article',`dish-card${mode==='drinks'?' drink-card':''}`);card.id=`dish-${dish.reference}`;card.dataset.category=dish.category;if(dish.imageFit)card.dataset.imageFit=dish.imageFit;card.setAttribute('aria-labelledby',`dish-title-${dish.reference}`);
- if(dish.image){const media=node('div','dish-media'),image=node('img');if(dish.imageAspect)media.style.setProperty('--photo-aspect',dish.imageAspect);image.dataset.src=dish.image;if(dish.imagePosition)image.style.objectPosition=dish.imagePosition;if(dish.imageFilter)image.style.filter=dish.imageFilter;if(dish.imageZoom||dish.imageOffsetX||dish.imageOffsetY)image.style.transform=`translate(${dish.imageOffsetX||0}px, ${dish.imageOffsetY||0}px) scale(${dish.imageZoom||1})`;image.alt=dish.name[language];image.width=900;image.height=675;image.loading='eager';image.decoding='async';media.append(image);card.append(media);setGlutenFreeBadge(media,dish.glutenFree===true);}
+ if(dish.image){const media=node('div','dish-media'),image=node('img');if(dish.imageAspect)media.style.setProperty('--photo-aspect',dish.imageAspect);image.src=dish.image;if(dish.imagePosition)image.style.objectPosition=dish.imagePosition;if(dish.imageFilter)image.style.filter=dish.imageFilter;if(dish.imageZoom||dish.imageOffsetX||dish.imageOffsetY)image.style.transform=`translate(${dish.imageOffsetX||0}px, ${dish.imageOffsetY||0}px) scale(${dish.imageZoom||1})`;image.alt=dish.name[language];image.width=900;image.height=675;image.loading=index===0?'eager':'lazy';image.decoding='async';media.append(image);card.append(media);setGlutenFreeBadge(media,dish.glutenFree===true);}
  const body=node('div','dish-body'),meta=node('div','dish-meta');if(dish.showReference!==false)meta.append(node('span','reference',`${t().reference} ${dish.reference}`));
  if(dish.portion?.[language])meta.append(node('span','portion',dish.portion[language]));
  if(mode==='buffet'){
@@ -86,11 +86,11 @@ function cardFor(dish,index){
  if(dish.description?.[language])body.append(node('p','description',dish.description[language]));
  if(dish.flavours){
   const selector=node('div','flavour-selector'),selection=node('p','flavour-selection');selection.setAttribute('role','status');selection.setAttribute('aria-live','polite');
-  const updateSelection=flavour=>{const category=flavour.glutenFree?t().glutenFree:t().withGluten;selection.textContent=`${flavour.name[language]} · ${category}`;const image=card.querySelector('.dish-media img');image.dataset.src=flavour.image;if(card.dataset.category===activeCategory)image.src=flavour.image;image.alt=`${dish.name[language]} · ${flavour.name[language]} · ${category}`;setGlutenFreeBadge(card.querySelector('.dish-media'),flavour.glutenFree===true);};
+  const updateSelection=flavour=>{const category=flavour.glutenFree?t().glutenFree:t().withGluten;selection.textContent=`${flavour.name[language]} · ${category}`;const image=card.querySelector('.dish-media img');image.src=flavour.image;image.alt=`${dish.name[language]} · ${flavour.name[language]} · ${category}`;setGlutenFreeBadge(card.querySelector('.dish-media'),flavour.glutenFree===true);};
   const grouped=dish.flavours.some(flavour=>typeof flavour.glutenFree==='boolean');
   for(const free of grouped?[true,false]:[undefined]){
    const group=node('fieldset','flavour-group');if(grouped)group.append(node('legend','',free?t().glutenFree:t().withGluten));const choices=node('div','flavour-options');
-   dish.flavours.filter(flavour=>!grouped||flavour.glutenFree===free).forEach(flavour=>{const button=node('button','flavour-option',flavour.name[language]);button.type='button';button.setAttribute('aria-pressed',String(flavour===dish.flavours[0]));if(grouped)button.setAttribute('aria-label',`${flavour.name[language]} · ${free?t().glutenFree:t().withGluten}`);button.addEventListener('click',()=>{activateCategory(dish.category);updateSelection(flavour);selector.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));});choices.append(button);});group.append(choices);selector.append(group);
+   dish.flavours.filter(flavour=>!grouped||flavour.glutenFree===free).forEach(flavour=>{const button=node('button','flavour-option',flavour.name[language]);button.type='button';button.setAttribute('aria-pressed',String(flavour===dish.flavours[0]));if(grouped)button.setAttribute('aria-label',`${flavour.name[language]} · ${free?t().glutenFree:t().withGluten}`);button.addEventListener('click',()=>{updateSelection(flavour);selector.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));});choices.append(button);});group.append(choices);selector.append(group);
   }
   updateSelection(dish.flavours[0]);body.append(selection,selector);
  }
@@ -145,8 +145,7 @@ function cardFor(dish,index){
  card.append(body);return card;
 }
 function render(){
- const savedScroll=window.scrollY,savedCategory=activeCategory;
- reader.stop();audioNames.clear();applyLanguage(language);refreshAudio();
+ const savedScroll=window.scrollY;reader.stop();audioNames.clear();applyLanguage(language);refreshAudio();
  const title=mode==='buffet'?'ALL YOU CAN EAT':t()[{carta:'cartaTitle',lunch:'lunchTitle',drinks:'drinksTitle'}[mode]];
  document.querySelector('#mode-title').textContent=title;document.title=`TOKYO · ${title}`;
  document.querySelector('#conditions-open').hidden=mode!=='buffet';
@@ -165,32 +164,18 @@ function render(){
   const grid=node('div','menu-grid');items.forEach((dish,index)=>grid.append(cardFor(dish,index)));section.append(heading,grid);host.append(section);
  });
  if(mode==='carta'||mode==='drinks')host.append(node('p','tax-note',t().tax));host.setAttribute('aria-busy','false');
- activeCategory=undefined;
- const restoredSection=savedCategory&&document.getElementById(`group-${savedCategory}`);
- let anchor;try{anchor=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{}
- if(restoredSection){activateCategory(savedCategory);restoredSection.scrollIntoView({behavior:'instant',block:'start'});}
- else if(anchor?.matches('.dish-card,.food-group'))activateCategory(anchor.dataset.category||anchor.dataset.group);
- else{window.scrollTo({top:savedScroll,behavior:'instant'});updateActive();}
-}
-// Sin src, las categorías inactivas no pueden iniciar descargas de fotografías.
-function activateCategory(category){
- if(activeCategory===category)return;
- activeCategory=category;
- document.querySelectorAll('.dish-card .dish-media img[data-src]').forEach(image=>{
-  if(image.closest('.dish-card').dataset.category===category){
-   if(image.getAttribute('src')!==image.dataset.src)image.src=image.dataset.src;
-  }else image.removeAttribute('src');
- });
- document.querySelectorAll('.rail-tab,.category-link').forEach(link=>{if(link.dataset.group===category)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+ window.scrollTo({top:savedScroll,behavior:'instant'});updateActive();
 }
 function updateActive(){
  // No mover automáticamente la barra de categorías mientras se amplía la página.
  if(window.visualViewport&&window.visualViewport.scale>1.01)return;
  const groups=[...document.querySelectorAll('.food-group')];if(!groups.length)return;
  const offset=document.querySelector('.masthead').getBoundingClientRect().height+(innerWidth<600?30:90);
- let active=groups[0].dataset.group,largestVisible=-1;
- for(const group of groups){const box=group.getBoundingClientRect();const visible=Math.max(0,Math.min(box.bottom,innerHeight)-Math.max(box.top,offset));if(visible>largestVisible){largestVisible=visible;active=group.dataset.group;}}
- activateCategory(active);
+ let active=groups[0].dataset.group;for(const group of groups)if(group.getBoundingClientRect().top<=offset)active=group.dataset.group;
+ if(activeCategory===active)return;
+ activeCategory=active;
+ document.querySelectorAll('.rail-tab,.category-link').forEach(link=>{if(link.dataset.group===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+ // La barra lateral solo se desplaza por acción del usuario, también dentro de iframes.
 }
 let queued=false;window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{updateActive();queued=false;});}},{passive:true});window.addEventListener('resize',updateActive);
 applyLanguage(language);trackHeader();
@@ -206,9 +191,7 @@ function followAnchor(behavior='instant'){
  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
  if(!id.startsWith('dish-')&&!id.startsWith('group-'))return;
  const target=document.getElementById(id);if(!target)return;
- activateCategory(target.dataset.category||target.dataset.group);
- // Un salto directo evita descargar las categorías intermedias de un desplazamiento animado.
- target.scrollIntoView({behavior:'instant',block:'start'});
+ target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':behavior,block:'start'});
  if(id.startsWith('dish-')){
   document.querySelectorAll('.shared-dish').forEach(card=>card.classList.remove('shared-dish'));
   target.classList.add('shared-dish');clearTimeout(highlightTimer);highlightTimer=setTimeout(()=>target.classList.remove('shared-dish'),3500);
