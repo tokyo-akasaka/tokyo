@@ -593,7 +593,7 @@
       },
       "price": 18.1
     },
-    {
+     {
       "category": "cafes",
       "reference": "239",
       "name": {
@@ -601,10 +601,23 @@
         "en": "Coffee"
       },
       "description": {
-        "es": "Expreso, descafeinado, solo, cortado o con leche.",
-        "en": "Espresso, decaf, black, with a dash of milk or with milk."
+        "es": "Expreso, descafeinado, solo, cortado.",
+        "en": "Espresso, decaf, black, with a dash of milk"
       },
-      "price": 1.8
+      "price": 2.0
+    },
+     {
+      "category": "cafes",
+      "reference": "239",
+      "name": {
+        "es": "Café con leche",
+        "en": "White Coffee"
+      },
+      "description": {
+        "es": "Café con leche.",
+        "en": "Coffee with milk."
+      },
+      "price": 2.6
     },
     {
       "category": "cafes",
@@ -630,7 +643,7 @@
         "es": "",
         "en": ""
       },
-      "price": 3
+      "price": 3.9
     },
     {
       "category": "copas",
