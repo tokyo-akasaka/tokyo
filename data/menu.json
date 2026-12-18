@@ -336,10 +336,12 @@
     },
     "allergens": [
       "soy",
-      "fish",
-      "sesame",
+      "milk",
       "gluten",
-      "egg"
+       "egg",
+       "mustard",
+       "lupins",  
+      "sulphites"
     ],
     "sourcePage": 4,
     "sourceDocument": "Revista TOKYO - 20260929.pdf",
@@ -3631,32 +3633,6 @@
     "isNew": false,
     "price": 6.8,
     "image": "assets/dishes/tokyo-ps187.webp"
-  },
-  {
-    "reference": "PS188",
-    "category": "postres",
-    "name": {
-      "es": "Gari sorbet",
-      "en": "Gari sorbet"
-    },
-    "description": {
-      "es": "Helado de jengibre",
-      "en": "Ginger ice cream"
-    },
-    "portion": {
-      "es": "",
-      "en": ""
-    },
-    "allergens": [
-      "milk"
-    ],
-    "sourcePage": 23,
-    "sourceDocument": "Revista TOKYO - 20260929.pdf",
-    "buffetStars": 0,
-    "twoPersons": false,
-    "isNew": false,
-    "price": 5.8,
-    "image": "assets/dishes/tokyo-ps188.webp"
   },
   {
     "reference": "PS189",

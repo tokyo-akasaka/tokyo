@@ -215,8 +215,8 @@
       "category": "refrescos",
       "reference": "200",
       "name": {
-        "es": "Nestea / Aquarius · 35 cl",
-        "en": "Nestea / Aquarius · 35 cl"
+        "es": "Fuze Tea / Aquarius · 35 cl",
+        "en": "Fuze Tea / Aquarius · 35 cl"
       },
       "description": {
         "es": "",
@@ -387,19 +387,6 @@
     },
     {
       "category": "tintos",
-      "reference": "222",
-      "name": {
-        "es": "Viña Valoria · Rioja Crianza",
-        "en": "Viña Valoria · Rioja Crianza"
-      },
-      "description": {
-        "es": "",
-        "en": ""
-      },
-      "price": 16.8
-    },
-    {
-      "category": "tintos",
       "reference": "223",
       "name": {
         "es": "Valdubón Crianza · Ribera del Duero",
@@ -493,8 +480,8 @@
       "category": "blancos",
       "reference": "228",
       "name": {
-        "es": "Finca Ariadna · Verdejo · Rueda",
-        "en": "Finca Ariadna · Verdejo · Rueda"
+        "es": "La camioneta · Verdejo · Rueda",
+        "en": "La camioneta · Verdejo · Rueda"
       },
       "description": {
         "es": "",
@@ -566,32 +553,6 @@
         "en": ""
       },
       "price": 15.1
-    },
-    {
-      "category": "cavas",
-      "reference": "237",
-      "name": {
-        "es": "Freixenet Barroco Reserva",
-        "en": "Freixenet Barroco Reserva"
-      },
-      "description": {
-        "es": "",
-        "en": ""
-      },
-      "price": 21.8
-    },
-    {
-      "category": "cavas",
-      "reference": "238",
-      "name": {
-        "es": "Freixenet Brut Rosé",
-        "en": "Freixenet Brut Rosé"
-      },
-      "description": {
-        "es": "",
-        "en": ""
-      },
-      "price": 18.1
     },
      {
       "category": "cafes",
